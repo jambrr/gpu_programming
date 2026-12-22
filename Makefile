@@ -10,12 +10,15 @@ SRCS := $(filter-out common/%,$(wildcard */*.cu))
 BINS := $(patsubst %.cu,$(BUILD)/%,$(SRCS))
 HEADERS := $(wildcard common/*.cuh)
 
+# Our headers use -I; third-party headers use -isystem so their warnings stay quiet.
+INCLUDES := -Icommon -isystem third_party/stb
+
 all: $(BINS)
 build: all
 
 $(BUILD)/%: %.cu $(HEADERS)
 	@mkdir -p $(@D)
-	$(NVCC) $(NVCCFLAGS) -Icommon -o $@ $<
+	$(NVCC) $(NVCCFLAGS) $(INCLUDES) -o $@ $<
 
 clean:
 	rm -rf $(BUILD)
