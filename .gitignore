@@ -1,0 +1,5 @@
+build/
+
+# macOS metadata files created on mounted/network drives
+._*
+.DS_Store
